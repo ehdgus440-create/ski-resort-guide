@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:#eff4f8;color:#12283d;font:16px/1.55 system-ui,sans-serif}
 .hero{background:radial-gradient(ellipse at 90% 0%,#315d77,transparent 60%),linear-gradient(125deg,#10263d,#173954);color:white;padding:32px max(20px,calc((100vw - 1080px)/2)) 44px}.season{font-size:.9rem;color:#a9d8eb;font-weight:700;letter-spacing:.14em}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.15;margin:12px 0}.hero p{margin:0;color:#d8e8f3}
 main{max-width:1120px;margin:auto;padding:24px 20px 48px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}.filters label{display:grid;gap:5px;font-size:.9rem;font-weight:650}input,select,button{font:inherit}input,select{width:100%;min-height:46px;border:1px solid #b9cbd8;border-radius:10px;background:white;color:inherit;padding:8px 12px}#count{margin:20px 0 10px;color:#4a6377;font-weight:650}
-#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{display:flex;flex-direction:column;background:white;border:1px solid #d5e1ea;border-radius:16px;padding:17px;box-shadow:0 3px 10px #15354f09}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#4a6377;font-size:.89rem}.tag{border-radius:999px;padding:3px 9px;background:#edf0f3;color:#3f566a;font-weight:700}.tag[data-status="발표"]{background:#d9f3ed;color:#086250}.tag[data-status="예정"]{background:#e1effd;color:#215489}.tag[data-status="잠정"]{background:#fcf0d5;color:#704a07}h2{font-size:1.23rem;margin:10px 0 0}.date{font-size:1.24rem;margin:2px 0 8px;color:#134f76;font-weight:750}.perk{margin:0 0 14px;flex:1;color:#314b60}.open,.close{border:1px solid #b5cedf;background:#f0f7fb;color:#174c71;border-radius:9px;padding:8px 12px;font-weight:650;cursor:pointer;min-height:44px}.open:hover,.close:hover{background:#dfedf6}:focus-visible{outline:3px solid #2585b4;outline-offset:2px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{display:flex;flex-direction:column;background:white;border:1px solid #d5e1ea;border-radius:16px;padding:17px;box-shadow:0 3px 10px #15354f09}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#4a6377;font-size:.89rem}.tag{border-radius:999px;padding:3px 9px;background:#edf0f3;color:#3f566a;font-weight:700}.tag[data-status="오픈"]{background:#d9f3ed;color:#086250}.tag[data-status="예정"]{background:#e1effd;color:#215489}.tag[data-status="잠정"]{background:#fcf0d5;color:#704a07}h2{font-size:1.23rem;margin:10px 0 0}.date{font-size:1.24rem;margin:2px 0 8px;color:#134f76;font-weight:750}.perk{margin:0 0 14px;flex:1;color:#314b60}.open,.close{border:1px solid #b5cedf;background:#f0f7fb;color:#174c71;border-radius:9px;padding:8px 12px;font-weight:650;cursor:pointer;min-height:44px}.open:hover,.close:hover{background:#dfedf6}:focus-visible{outline:3px solid #2585b4;outline-offset:2px}
 dialog{width:min(560px,calc(100% - 28px));max-height:85vh;border:0;border-radius:16px;padding:22px;color:inherit;box-shadow:0 20px 60px #0f273c66}dialog::backdrop{background:#10263db0}.details-head{display:flex;justify-content:space-between;gap:12px;align-items:start}dialog h2{font-size:1.45rem;margin:4px 0}dialog p{white-space:pre-line}dialog a{color:#15557f;text-underline-offset:4px}footer{font-size:.9rem;color:#496276;margin-top:25px}
 @media(max-width:820px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:530px){#cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}main{padding-inline:15px}}
 
@@ -51,43 +51,237 @@ body{background:#edf5fa}
 <div class="filters">
 <label>스키장 검색<input id="search" type="search" placeholder="예: 용평, 평창, 하이원"></label>
 <label>지역<select id="region"><option value="">전체 지역</option><option>강원</option><option>경기</option><option>전북</option><option>경남</option></select></label>
-<label>개장 상태<select id="status"><option value="">전체 상태</option><option>발표</option><option>예정</option><option>잠정</option><option>미확인</option></select></label>
+<label>개장 상태<select id="status"><option value="">전체 상태</option><option>오픈</option><option>발표</option><option>예정</option><option>잠정</option><option>미확인</option></select></label>
 </div>
 <p id="count" aria-live="polite"></p>
 <section id="cards" aria-label="스키장 목록"></section>
-<footer>자료 기준 2026년 11월 28일 한국시간. 개장일은 제설 여건에 따라 바뀔 수 있습니다. 카드 요약은 기준일 자료입니다. 이후 개방·휴장 여부와 운영시간은 카드에 연결된 공식 현황이나 공지에서 확인하세요. 웹캠은 현장 영상입니다. 리프트권은 적용 시즌과 권종을 확인하세요. 25/26 참고가는 지난 시즌 가격입니다.</footer>
+<footer>자료 기준 2026년 11월 29일 한국시간. 오픈은 시즌 개장 확인이며 실시간 영업 중이라는 뜻이 아닙니다. 공식 당일 운영표 미확인은 별도 표시합니다. 개장일은 제설 여건에 따라 바뀔 수 있습니다. 카드 요약은 기준일 자료입니다. 이후 개방·휴장 여부와 운영시간은 카드에 연결된 공식 현황이나 공지에서 확인하세요. 웹캠은 현장 영상입니다. 리프트권은 적용 시즌과 권종을 확인하세요. 25/26 참고가는 지난 시즌 가격입니다.</footer>
 </main>
 <dialog id="details" aria-labelledby="detail-name"><div class="details-head"><div><div id="detail-area"></div><h2 id="detail-name"></h2></div><form method="dialog"><button class="close" autofocus>닫기</button></form></div><div id="detail-facts"></div><p id="detail-body"></p><a id="detail-source" target="_blank" rel="noopener noreferrer">일정·이벤트 출처 보기</a><p><a id="detail-extra" target="_blank" rel="noopener noreferrer">추가 안내 보기</a></p></dialog>
 <script>
 const resorts = [
-["휘닉스 스노우파크","강원 평창","발표","11/22(일) 10:00~16:00","11/27 스패로우 추가 운영 안내","11/22 개장. 11/27부터 스패로우 추가 운영 안내. 11/22~27 현장 특가는 종료됐으며 별도 액티비티 프로모션은 12/31까지 판매.","https://phoenixhnr.co.kr/page/customer/notice/14512","https://phoenixhnr.co.kr/page/pyeongchang/board/event/150000047550"],
-["모나용평","강원 평창","발표","11/22(일) 10:00","개장 당일 리프트권 1만 원","공식 개장 시각은 10:00으로 조정됐습니다. 11/26 공식 현황상 핑크·뉴레드 슬로프 주간 08:30~16:30, 핑크·뉴레드·옐로우 리프트 주간 OPEN. 상황실 033-330-8252~3.","https://www.yongpyong.co.kr/kor/guide/notice/read.do?noticeId=1701","https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do"],
-["하이원리조트","강원 정선","발표","11/24(화) 12:00~16:00","11/24~27 리프트 종일권 2,000원","제우스3-1부터 개방. 11/25부터 주간 09:00~16:00 예정.\n20주년 행사 안내 대상은 하이원 모바일 앱 회원입니다. 수능 수험생은 12/31까지 리프트 4시간권과 워터월드 입장권 각 1만 원. 12월~2월 2030 스페셜데이는 회차와 대상을 확인하세요.","https://www.yna.co.kr/amp/view/AKR20261120073600062","https://isyuday.com/ski-resort-opening-2026/"],
-["오투리조트","강원 태백","예정","11/26(목) 목표","첫날 슬로프·이벤트 미확인","보도에 나온 개장 목표일입니다.","https://www.ycjournal.co.kr/news_view.php?social_link_idx=738"],
-["무주덕유산리조트","전북 무주","발표","11/27(금) 09:00","스피츠하단 · 안전라이딩 행사","11/25 17:30 공식 소식에서 11/27 09:00 개장을 확정했습니다. 스피츠하단은 22:00까지 운영 안내. 안전라이딩 퍼포먼스와 백설기 증정(소진 시까지)이 진행됩니다.","https://mdysresort.com/guide/iframe_muju_news_resort.asp"],
-["알펜시아리조트","강원 평창","예정","11/28(토) 예정","첫날 슬로프·이벤트 미확인","공개 자료에 나온 개장 예정일입니다. 공식 SKI FIRST DEAL 패키지 판매 기간은 11/16~27입니다.","https://koreasnowwatch.com/ko/opening-dates/","https://www.alpensia.com/Event-Package/EventDtl.do?packageSeq=1485"],
-["비발디파크","강원 홍천","발표","11/28 공식 운영 확인","26/27 시즌패스·시즌락커 공지","11/28 공식 운영표에 주간 09:00~17:30, 야간 19:00~23:00, 심야 미운영으로 표시됩니다. 시즌 종료 예정일 2027/3/1. 헬멧 미착용 시 리프트·곤돌라 탑승 제한.","https://www.sonohotelsresorts.com/skiboard/notice/detail/227305","https://www.sonohotelsresorts.com/skiboard/status"],
-["엘리시안 강촌","강원 춘천","예정","12/4(금) 목표","11/25까지 얼리버드 최대 56%","11/20~25 판매 안내. 리프트권 최대 50%, 장비 대여 포함 상품 최대 56% 할인입니다.","https://kr.trip.com/blog/ski-resort-opening"],
-["웰리힐리파크","강원 횡성","잠정","12/4(금) 잠정","공식 개장·특가 공지 게시","통합 시즌권 판매 자료 기준입니다. 리조트 개장 공지는 미확인입니다.","https://ssolssolkong.com/event/ski-resort-opening-season-pass/","https://www.wellihillipark.com/"],
-["오크밸리","강원 원주","예정","12/11(금) 예정","시즌권 안내 기준","폐장 예정일은 2027/2/20입니다. 첫날 운영과 특가는 미확인입니다.","https://isyuday.com/ski-resort-opening-2026/","https://leisure-web.yanolja.com/leisure/10366663"],
-["지산 포레스트리조트","경기 이천","잠정","12/11(금) 잠정","개장 이벤트 미확인","통합 시즌권 판매 자료의 잠정 일정입니다. 리조트는 11/5에 26/27 얼리버드 리프트권을 공지했습니다.","https://ssolssolkong.com/event/ski-resort-opening-season-pass/","https://www.jisanresort.co.kr/m/ski/"],
-["곤지암리조트","경기 광주","잠정","12월 중","26/27 얼리버드 리프트권 판매 공지","공식 얼리버드 공지상 12월 중 개장, 3월 초 폐장 예정. 판매 기간 11/4~12/6, 이용 기간 개장일부터 폐장일까지.","https://m.konjiamresort.co.kr/contact/noticeView.dev?idx=1712","https://m.konjiamresort.co.kr/contact/noticeView.dev?idx=1716"],
-["에덴밸리리조트","경남 양산","미확인","정확한 날짜 미확인","기존 스키어스·프라임 회원 시즌권 할인","기존 회원권 효력 소멸 공지. 기존 회원 대상 26/27 시즌권 특별 할인은 개장 후 시즌권 데스크 현장 결제. 가족권은 직계가족만 해당.","https://golf.edenvalley.co.kr/","https://golf.edenvalley.co.kr/Inc_board/Inc_List.asp?bod_name=gongji"]
+  [
+    "휘닉스 스노우파크",
+    "강원 평창",
+    "오픈",
+    "11/22(일) 10:00~16:00",
+    "11/27 스패로우 추가 운영 안내",
+    "11/22 개장. 11/27부터 스패로우 추가 운영 안내. 11/22~27 현장 특가는 종료됐으며 별도 액티비티 프로모션은 12/31까지 판매.",
+    "https://phoenixhnr.co.kr/page/customer/notice/14512",
+    "https://phoenixhnr.co.kr/page/pyeongchang/board/event/150000047550"
+  ],
+  [
+    "모나용평",
+    "강원 평창",
+    "오픈",
+    "11/22(일) 10:00",
+    "개장 당일 리프트권 1만 원",
+    "공식 개장 시각은 10:00으로 조정됐습니다. 11/26 공식 현황상 핑크·뉴레드 슬로프 주간 08:30~16:30, 핑크·뉴레드·옐로우 리프트 주간 OPEN. 상황실 033-330-8252~3.",
+    "https://www.yongpyong.co.kr/kor/guide/notice/read.do?noticeId=1701",
+    "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do"
+  ],
+  [
+    "하이원리조트",
+    "강원 정선",
+    "오픈",
+    "11/24(화) 12:00~16:00",
+    "11/24~27 리프트 종일권 2,000원",
+    "11/24 실제 개장 보도 확인. 제우스3-1 첫 개방, 11/25부터 주간 09:00~16:00 안내. 당일 공식 운영표 미확인.",
+    "https://nwww.newsis.com/view/NISX20261124_0003881608",
+    "https://isyuday.com/ski-resort-opening-2026/"
+  ],
+  [
+    "오투리조트",
+    "강원 태백",
+    "오픈",
+    "11/26(목) 09:00",
+    "첫날 슬로프·이벤트 미확인",
+    "11/26 개장 보도 확인. 드림1 첫 개방, 11/28 글로리2 추가 예정 안내. 당일 공식 운영표 미확인.",
+    "https://www.ikld.kr/news/articleView.html?idxno=344933"
+  ],
+  [
+    "무주덕유산리조트",
+    "전북 무주",
+    "오픈",
+    "11/27(금) 09:00",
+    "스피츠하단 · 안전라이딩 행사",
+    "11/27 09:00 개장, 실제 개장 보도 확인. 첫날 스피츠하단 운영 안내. 당일 슬로프·리프트는 공식 운영표 확인.",
+    "https://mdysresort.com/guide/iframe_muju_news_resort.asp",
+    "https://www5.ajunews.com/view/20261127130232341"
+  ],
+  [
+    "알펜시아리조트",
+    "강원 평창",
+    "미확인",
+    "11/28 목표 · 실제 개장 미확인",
+    "첫날 슬로프·이벤트 미확인",
+    "11/27 공식 운영 일정 공지 게시. 실제 개장 및 운영 코스 확인 필요.",
+    "https://koreasnowwatch.com/ko/opening-dates/",
+    "https://www.alpensia.com/Event-Package/EventDtl.do?packageSeq=1485"
+  ],
+  [
+    "비발디파크",
+    "강원 홍천",
+    "오픈",
+    "11/28 공식 운영 확인",
+    "26/27 시즌패스·시즌락커 공지",
+    "11/28 공식 운영표에 주간 09:00~17:30, 야간 19:00~23:00, 심야 미운영으로 표시됩니다. 시즌 종료 예정일 2027/3/1. 헬멧 미착용 시 리프트·곤돌라 탑승 제한.",
+    "https://www.sonohotelsresorts.com/skiboard/notice/detail/227305",
+    "https://www.sonohotelsresorts.com/skiboard/status"
+  ],
+  [
+    "엘리시안 강촌",
+    "강원 춘천",
+    "오픈",
+    "11/28(토) 09:00",
+    "11/25까지 얼리버드 최대 56%",
+    "12/4에서 11/28로 조기 개장 공지 및 개장 보도 확인. 당일 공식 운영표는 미확인.",
+    "https://www.elysian.co.kr/customer-notice-details/12846?location=gangchon",
+    "https://www.yna.co.kr/view/AKR20261126063900062"
+  ],
+  [
+    "웰리힐리파크",
+    "강원 횡성",
+    "잠정",
+    "12/4(금) 잠정",
+    "공식 개장·특가 공지 게시",
+    "통합 시즌권 판매 자료 기준입니다. 리조트 개장 공지는 미확인입니다.",
+    "https://ssolssolkong.com/event/ski-resort-opening-season-pass/",
+    "https://www.wellihillipark.com/"
+  ],
+  [
+    "오크밸리",
+    "강원 원주",
+    "예정",
+    "12/11(금) 예정",
+    "시즌권 안내 기준",
+    "폐장 예정일은 2027/2/20입니다. 첫날 운영과 특가는 미확인입니다.",
+    "https://isyuday.com/ski-resort-opening-2026/",
+    "https://leisure-web.yanolja.com/leisure/10366663"
+  ],
+  [
+    "지산 포레스트리조트",
+    "경기 이천",
+    "잠정",
+    "12/11(금) 잠정",
+    "개장 이벤트 미확인",
+    "통합 시즌권 판매 자료의 잠정 일정입니다. 리조트는 11/5에 26/27 얼리버드 리프트권을 공지했습니다.",
+    "https://ssolssolkong.com/event/ski-resort-opening-season-pass/",
+    "https://www.jisanresort.co.kr/m/ski/"
+  ],
+  [
+    "곤지암리조트",
+    "경기 광주",
+    "잠정",
+    "12월 중",
+    "26/27 얼리버드 리프트권 판매 공지",
+    "공식 얼리버드 공지상 12월 중 개장, 3월 초 폐장 예정. 판매 기간 11/4~12/6, 이용 기간 개장일부터 폐장일까지.",
+    "https://m.konjiamresort.co.kr/contact/noticeView.dev?idx=1712",
+    "https://m.konjiamresort.co.kr/contact/noticeView.dev?idx=1716"
+  ],
+  [
+    "에덴밸리리조트",
+    "경남 양산",
+    "미확인",
+    "정확한 날짜 미확인",
+    "기존 스키어스·프라임 회원 시즌권 할인",
+    "기존 회원권 효력 소멸 공지. 기존 회원 대상 26/27 시즌권 특별 할인은 개장 후 시즌권 데스크 현장 결제. 가족권은 직계가족만 해당.",
+    "https://golf.edenvalley.co.kr/",
+    "https://golf.edenvalley.co.kr/Inc_board/Inc_List.asp?bod_name=gongji"
+  ]
 ];
 const resortUpdates = [
-  ["11/22 개장 공지 · 10:00~16:00","11/23~12/31 스노우파크 액티비티 프로모션 · 11/22~27 현장 특가 종료","도도·호크1·스패로우 슬로프, 도도·호크·스패로우 리프트. 야간 12/4부터, 정설 16:00~18:00. 심야는 12/25부터 금·토 23:40까지(예정), 12/31 제외.","https://www.phoenixhnr.co.kr/page/customer/notice/14515","공식 슬로프·리프트 운영 공지"],
-  ["공식 개장 시각 10:00 · 종전 11:00에서 조정","개장 당일 리프트·장비 대여 특가 · 퍼레이드와 수국차빵","11/26 핑크·뉴레드 슬로프 주간 08:30~16:30 · 핑크·뉴레드·옐로우 리프트 주간 OPEN · 야간 OPEN 표기 없음","https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do","공식 슬로프·리프트 현황"],
-  ["11/27에서 11/24로 조기 개장 · 첫날 정오부터 운영","11/24~27 앱 회원 종일권 특가 · 수험생 할인","제우스3-1 첫 개방 예정 · 11/25부터 주간 09:00~16:00","https://www.high1.com/","공식 스키장 안내"],
-  ["11/26은 보도에 나온 개장 목표일입니다.","개장 이벤트 미확인","공식 안내표 주간 09:00~16:30, 야간 18:00~21:30(금·토·공휴일 전일, 변동 가능). 첫날 코스·리프트 운영 미확인.","https://www.o2resort.com/SKI/slopeOpen.jsp","공식 슬로프 개방 현황"],
-  ["11/27 09:00 개장 확정","스키 패트롤 안전라이딩 퍼포먼스 · 백설기 증정(소진 시까지)","첫날 스피츠하단 09:00~22:00 안내 · 정설 시간 및 리프트는 공식 운영 일정 확인","https://www.mdysresort.com/ski/schedule.asp","공식 주야간 운영 일정"],
-  ["11/27 공식 동계시즌 스키장 운영 일정 공지 게시","26/27 개장 기념 프로모션 11/27~12/5","공식 현황에서 코스별 주간·야간 운영 확인","https://www.alpensia.com/customer/notice/selectBoardArticle.do?bbsId=BBSMSTR_000000000072&nttId=10734","공식 스키장 운영 일정 공지"],
-  ["스키장·스노위랜드 개장 공지 게시 · 11/28 운영 확인","26/27 스키학교 공지 · 리프트권·장비 대여 결합권 예약 상품 안내","11/28 주간 09:00~17:30 · 야간 19:00~23:00 · 심야 미운영 · 코스별 상태는 공식 현황 확인","https://www.sonohotelsresorts.com/skiboard/status","공식 슬로프 운영 현황"],
-  ["12/4 개장 목표 · 운영 일정 확인 필요","11/20~25 얼리버드 · 리프트권 최대 50%, 대여 포함 최대 56%","첫 개방 코스 미확인","https://www.elysian.co.kr/about-gangchon/ski","공식 스키장 안내"],
-  ["통합 시즌권 자료의 잠정 일정입니다.","11/26 공식 개장 특가 요금 공지 게시 · 요금·적용 조건은 공지 확인","첫 개방 코스 미확인","https://wellihillipark.com/home/customer/webcam","공식 웹캠"],
-  ["시즌권 안내 기준 · 폐장 예정 2027/2/20","개장 당일 특가 미확인","첫 개방 코스 미확인","https://oakvalley.co.kr/ski/introduction/realtime","공식 웹캠·날씨"],
-  ["통합 시즌권 자료의 잠정 일정입니다.","26/27 얼리버드 리프트권 공식 공지(11/5)","코스별 이용 안내 및 당일 공지 확인","https://jisanresort.co.kr/w/ski/slopes/info.asp","공식 슬로프 운영 안내"],
-  ["12월 중 개장 안내 · 정확한 날짜 미확인","얼리버드 11/4~12/6 · 시즌권 3차 11/30까지 · 주중 심야 NIGHT OWL 선착순 12/3까지","첫 개방 코스 미확인","https://m.konjiamresort.co.kr/ski/skiLveCam.dev","공식 라이브캠"],
-  ["개장일 미확인 · 기존 스키어스·프라임 회원권 효력 소멸 안내","11/23 동계 시즌권 판매 마감 공지 · 기존 스키어스·프라임 회원의 별도 할인은 리조트 안내 확인","첫 개방 코스 미확인","https://golf.edenvalley.co.kr/","공식 스키장 안내"]
+  [
+    "11/22 개장 공지 · 10:00~16:00",
+    "11/23~12/31 스노우파크 액티비티 프로모션 · 11/22~27 현장 특가 종료",
+    "도도·호크1·스패로우 슬로프, 도도·호크·스패로우 리프트. 야간 12/4부터, 정설 16:00~18:00. 심야는 12/25부터 금·토 23:40까지(예정), 12/31 제외.",
+    "https://www.phoenixhnr.co.kr/page/customer/notice/14515",
+    "공식 슬로프·리프트 운영 공지"
+  ],
+  [
+    "공식 개장 시각 10:00 · 종전 11:00에서 조정",
+    "개장 당일 리프트·장비 대여 특가 · 퍼레이드와 수국차빵",
+    "11/26 핑크·뉴레드 슬로프 주간 08:30~16:30 · 핑크·뉴레드·옐로우 리프트 주간 OPEN · 야간 OPEN 표기 없음",
+    "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do",
+    "공식 슬로프·리프트 현황"
+  ],
+  [
+    "11/27에서 11/24로 조기 개장 · 첫날 정오부터 운영",
+    "11/24~27 앱 회원 종일권 특가 · 수험생 할인",
+    "제우스3-1 첫 개방 예정 · 11/25부터 주간 09:00~16:00",
+    "https://www.high1.com/",
+    "공식 스키장 안내"
+  ],
+  [
+    "11/26 실제 개장 보도 확인",
+    "개장 이벤트 미확인",
+    "드림1 첫 개방, 글로리2 11/28 추가 예정 안내. 주간 09:00~16:30(기존 안내), 당일 개방·야간 운영 공식 재확인 필요.",
+    "https://www.o2resort.com/SKI/slopeOpen.jsp",
+    "공식 슬로프 개방 현황"
+  ],
+  [
+    "11/27 09:00 개장 확정",
+    "스키 패트롤 안전라이딩 퍼포먼스 · 백설기 증정(소진 시까지)",
+    "첫날 스피츠하단 09:00~22:00 안내 · 정설 시간 및 리프트는 공식 운영 일정 확인",
+    "https://www.mdysresort.com/ski/schedule.asp",
+    "공식 주야간 운영 일정"
+  ],
+  [
+    "11/27 공식 동계시즌 스키장 운영 일정 공지 게시",
+    "26/27 개장 기념 프로모션 11/27~12/5",
+    "공식 현황에서 코스별 주간·야간 운영 확인",
+    "https://www.alpensia.com/customer/notice/selectBoardArticle.do?bbsId=BBSMSTR_000000000072&nttId=10734",
+    "공식 스키장 운영 일정 공지"
+  ],
+  [
+    "스키장·스노위랜드 개장 공지 게시 · 11/28 운영 확인",
+    "26/27 스키학교 공지 · 리프트권·장비 대여 결합권 예약 상품 안내",
+    "11/28 주간 09:00~17:30 · 야간 19:00~23:00 · 심야 미운영 · 코스별 상태는 공식 현황 확인",
+    "https://www.sonohotelsresorts.com/skiboard/status",
+    "공식 슬로프 운영 현황"
+  ],
+  [
+    "11/28 조기 개장 · 기존 12/4 목표 변경",
+    "개장 기념 행사 안내",
+    "팬더·래빗·제브라 하단 첫 개방 안내. 당일 운영표·리프트·시간은 공식 확인 필요.",
+    "https://www.elysian.co.kr/about-gangchon/ski",
+    "공식 스키장 안내"
+  ],
+  [
+    "통합 시즌권 자료의 잠정 일정입니다.",
+    "11/26 공식 개장 특가 요금 공지 게시 · 요금·적용 조건은 공지 확인",
+    "첫 개방 코스 미확인",
+    "https://wellihillipark.com/home/customer/webcam",
+    "공식 웹캠"
+  ],
+  [
+    "시즌권 안내 기준 · 폐장 예정 2027/2/20",
+    "개장 당일 특가 미확인",
+    "첫 개방 코스 미확인",
+    "https://oakvalley.co.kr/ski/introduction/realtime",
+    "공식 웹캠·날씨"
+  ],
+  [
+    "통합 시즌권 자료의 잠정 일정입니다.",
+    "26/27 얼리버드 리프트권 공식 공지(11/5)",
+    "코스별 이용 안내 및 당일 공지 확인",
+    "https://jisanresort.co.kr/w/ski/slopes/info.asp",
+    "공식 슬로프 운영 안내"
+  ],
+  [
+    "12월 중 개장 안내 · 정확한 날짜 미확인",
+    "얼리버드 11/4~12/6 · 시즌권 3차 11/30까지 · 주중 심야 NIGHT OWL 선착순 12/3까지",
+    "첫 개방 코스 미확인",
+    "https://m.konjiamresort.co.kr/ski/skiLveCam.dev",
+    "공식 라이브캠"
+  ],
+  [
+    "개장일 미확인 · 기존 스키어스·프라임 회원권 효력 소멸 안내",
+    "11/23 동계 시즌권 판매 마감 공지 · 기존 스키어스·프라임 회원의 별도 할인은 리조트 안내 확인",
+    "첫 개방 코스 미확인",
+    "https://golf.edenvalley.co.kr/",
+    "공식 스키장 안내"
+  ]
 ];
 
 const liftPrices = [
@@ -133,14 +327,14 @@ function priceLink(label, url) {
 function resortFacts(resort, { showPrice = false } = {}) {
   const facts = element("dl","facts","");
   const rows = [
-    ["개장일",resort.date],
+    [resort.status === "오픈" ? "운영 상태" : "개장일",resort.status === "오픈" ? "오픈 · 시즌 개장 " + resort.date : resort.date],
     ["중요 공지",resort.notice],
     ["이벤트",resort.event],
-    ["개장 후 슬로프 현황",resort.slope]
+    [resort.status === "오픈" ? "오픈 슬로프·운영시간" : "개장 후 슬로프 현황",resort.slope]
   ];
   for (const [label,value] of rows) {
     const row = element("div","fact","");
-    row.append(element("dt","",label),element("dd",label === "개장일" ? "date" : "",value));
+    row.append(element("dt","",label),element("dd",(label === "개장일" || label === "운영 상태") ? "date" : "",value));
     facts.append(row);
   }
   const link = element("a","live-link",resort.liveLabel);
@@ -183,8 +377,8 @@ function render() {
     (!region.value || resort.area.startsWith(region.value)) &&
     (!status.value || resort.status === status.value)
   );
-  byId("count").textContent = visible.length ? visible.length + "곳" : "조건에 맞는 스키장이 없습니다.";
-  cards.replaceChildren(...visible.map(resort => {
+  byId("count").textContent = visible.length ? visible.length + "곳 · 오픈 " + visible.filter(r => r.status === "오픈").length + "곳" : "조건에 맞는 스키장이 없습니다.";
+  cards.replaceChildren(...visible.sort((a,b) => Number(b.status === "오픈") - Number(a.status === "오픈")).map(resort => {
     const card = element("article","card","");
     const meta = element("div","meta",resort.area);
     const tag = element("span","tag",resort.status);
