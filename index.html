@@ -194,7 +194,7 @@ const resortUpdates = [
   [
     "11/22 개장 공지 · 10:00~16:00",
     "11/23~12/31 스노우파크 액티비티 프로모션 · 11/22~27 현장 특가 종료",
-    "도도·호크1·스패로우 슬로프, 도도·호크·스패로우 리프트. 야간 12/4부터, 정설 16:00~18:00. 심야는 12/25부터 금·토 23:40까지(예정), 12/31 제외.",
+    "11/27부터 도도·호크1·스패로우 슬로프(3면), 도도·호크·스패로우 리프트(3기) 안내. 12/4 챔피언 슬로프 및 콘돌·곤돌라 추가, 야간 운영 시작 예정. 정설 16:00~18:00. 심야 12/25부터 금·토 23:40까지 예정(12/31 제외).",
     "https://www.phoenixhnr.co.kr/page/customer/notice/14515",
     "공식 슬로프·리프트 운영 공지"
   ],
@@ -222,7 +222,7 @@ const resortUpdates = [
   [
     "11/27 09:00 개장 확정",
     "스키 패트롤 안전라이딩 퍼포먼스 · 백설기 증정(소진 시까지)",
-    "12/1 공식 현장 소식: 스피츠 하단·커넥션 09:00~16:00 · 당일 리프트와 야간 운영은 공식 일정 확인",
+    "12/3 공식 현장 기록: 스피츠 하단·커넥션(2면), 주간 09:00~16:00. 리프트 이름·수와 야간 운영 미확인.",
     "https://www.mdysresort.com/ski/schedule.asp",
     "공식 주야간 운영 일정"
   ],
@@ -393,7 +393,7 @@ function priceLink(label, url) {
 function resortFacts(resort, { showPrice = false } = {}) {
   const facts = element("dl","facts","");
   const rows = [
-    [resort.status === "오픈" ? "운영 상태" : "개장일",resort.status === "오픈" ? "오픈 · 시즌 개장 " + resort.date : resort.date],
+    [resort.status === "오픈" ? "운영 상태" : "개장일",resort.status === "오픈" ? "시즌 오픈" : resort.date],
     ["중요 공지",resort.notice],
     ["이벤트",resort.event],
     [resort.status === "오픈" ? "오픈 슬로프·운영시간" : "개장 후 슬로프 현황",resort.slope]
