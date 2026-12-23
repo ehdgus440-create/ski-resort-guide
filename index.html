@@ -55,7 +55,7 @@ body{background:#edf5fa}
 </div>
 <p id="count" aria-live="polite"></p>
 <section id="cards" aria-label="스키장 목록"></section>
-<footer>자료 기준 2026년 12월 22일 한국시간. 오픈은 시즌 개장 확인이며 실시간 영업 중이라는 뜻이 아닙니다. 공식 당일 운영표 미확인은 별도 표시합니다. 개장일은 제설 여건에 따라 바뀔 수 있습니다. 카드 요약은 기준일 자료입니다. 이후 개방·휴장 여부와 운영시간은 카드에 연결된 공식 현황이나 공지에서 확인하세요. 웹캠은 현장 영상입니다. 리프트권은 적용 시즌과 권종을 확인하세요. 25/26 참고가는 지난 시즌 가격입니다.</footer>
+<footer>자료 기준 2026년 12월 23일 한국시간. 오픈은 시즌 개장 확인이며 실시간 영업 중이라는 뜻이 아닙니다. 공식 당일 운영표 미확인은 별도 표시합니다. 개장일은 제설 여건에 따라 바뀔 수 있습니다. 카드 요약은 기준일 자료입니다. 이후 개방·휴장 여부와 운영시간은 카드에 연결된 공식 현황이나 공지에서 확인하세요. 웹캠은 현장 영상입니다. 리프트권은 적용 시즌과 권종을 확인하세요. 25/26 참고가는 지난 시즌 가격입니다.</footer>
 </main>
 <dialog id="details" aria-labelledby="detail-name"><div class="details-head"><div><div id="detail-area"></div><h2 id="detail-name"></h2></div><form method="dialog"><button class="close" autofocus>닫기</button></form></div><div id="detail-facts"></div><p id="detail-body"></p><a id="detail-source" target="_blank" rel="noopener noreferrer">일정·이벤트 출처 보기</a><p><a id="detail-extra" target="_blank" rel="noopener noreferrer">추가 안내 보기</a></p></dialog>
 <script>
@@ -105,7 +105,7 @@ const resorts = [
     "오픈",
     "11/27(금) 09:00",
     "스피츠하단 · 안전라이딩 행사",
-    "11/27 09:00 개장, 실제 개장 보도 확인. 첫날 스피츠하단 운영 안내. 당일 슬로프·리프트는 공식 운영표 확인.",
+    "11/27 시즌 개장 · 12/6 임시 휴장 · 12/22 운영 재개 안내 이력. 12/23 09:00 공식 현장소식: 스피츠 하단·커넥션 2면, 전체 12:00~22:00, 정설 16:00~18:00. 당일 종료 시각 경과. 개별 개방 시각·리프트 실제 운행·12/24 운영 미확인.",
     "https://www.mdysresort.com/guide/iframe_muju_news_resort.asp",
     "https://www5.ajunews.com/view/20261127130232341"
   ],
@@ -125,7 +125,7 @@ const resorts = [
     "오픈",
     "11/28 공식 운영 확인",
     "26/27 시즌패스·시즌락커 공지",
-    "12/22 공식 운영표 주간 09:00~17:30·야간 19:00~23:00, 심야 미운영. 12/23~27·29~31 심야 23:00~익일 03:00 예정(12/28 심야 미운영). 시즌 종료 예정일 2027/3/1. 헬멧 미착용 시 리프트·곤돌라 탑승 제한.",
+    "12/23 주간 09:00~17:30·야간 19:00~23:00·심야 23:00~익일 03:00. 12/24~27·29~31 심야 같은 시간 예정, 12/28 심야 미운영 예정. 시즌 종료 예정일 2027/3/1. 헬멧 미착용 시 리프트·곤돌라 탑승 제한.",
     "https://www.sonohotelsresorts.com/skiboard/notice/detail/227305",
     "https://www.sonohotelsresorts.com/skiboard/status"
   ],
@@ -162,22 +162,21 @@ const resorts = [
   [
     "지산 포레스트리조트",
     "경기 이천",
-    "잠정",
-    "12/11(금) 잠정",
-    "개장 이벤트 미확인",
-    "통합 시즌권 판매 자료의 잠정 일정입니다. 리조트는 11/5에 26/27 얼리버드 리프트권을 공지했습니다.",
-    "https://ssolssolkong.com/event/ski-resort-opening-season-pass/",
-    "https://www.jisanresort.co.kr/m/ski/"
+    "예정",
+    "12/24(목) 09:00 예정",
+    "개장 이벤트 · 12/24~추후 공지",
+    "12/24 개장 예정. 주간 09:00~17:00, 정설 17:00~18:30, 야간 18:30~23:00, 심야 미운영. 슬로프 1번·2번·뉴오렌지, 리프트 레몬·오렌지·뉴오렌지 예정. 뉴오렌지 슬로프·리프트는 기상에 따라 변경.",
+    "https://www.jisanresort.co.kr/w/ski/slopes/info.asp"
   ],
   [
     "곤지암리조트",
     "경기 광주",
-    "잠정",
-    "12월 중",
-    "26/27 얼리버드 리프트권 판매 공지",
-    "공식 얼리버드 공지상 12월 중 개장, 3월 초 폐장 예정. 판매 기간 11/4~12/6, 이용 기간 개장일부터 폐장일까지.",
-    "https://m.konjiamresort.co.kr/contact/noticeView.dev?idx=1712",
-    "https://m.konjiamresort.co.kr/contact/noticeView.dev?idx=1716"
+    "예정",
+    "12/26(토) 09:00 예정",
+    "개장 기념 이벤트 · 12/26 당일",
+    "12/26 개장 예정. 운영 09:00~24:00, 정설 18:00~19:00. 익시오(구 휘슬)·씽큐2(구 제타2)는 기상 여건에 따라 개방. 12/31 23:10~1/1 00:10 연말 행사로 리프트 중단 예정.",
+    "https://www.konjiamresort.co.kr/contact/noticeDetail.dev?idx=1726",
+    "https://reservation.konjiamresort.co.kr/view/skiReserv01.do"
   ],
   [
     "에덴밸리리조트",
@@ -222,8 +221,8 @@ const resortUpdates = [
   [
     "11/27 09:00 개장 확정",
     "스키 패트롤 안전라이딩 퍼포먼스 · 백설기 증정(소진 시까지)",
-    "11/27 시즌 개장 · 12/6 임시 휴장. 12/22 09:00 운영사 현장소식 기준 스피츠 하단 12:00, 커넥션 18:00 개방 안내. 전체 12:00~22:00, 정설 16:00~18:00. 당일 영업 종료 시각 경과. 리프트 실제 운행 및 12/23 운영표 미확인.",
-    "https://www.mdysresort.com/ski/schedule.asp",
+    "11/27 시즌 개장 · 12/6 임시 휴장 · 12/22 운영 재개 안내 이력. 12/23 09:00 공식 현장소식: 스피츠 하단·커넥션 2면, 전체 12:00~22:00, 정설 16:00~18:00. 당일 종료 시각 경과. 개별 개방 시각·리프트 실제 운행·12/24 운영 미확인.",
+    "https://www.mdysresort.com/guide/iframe_muju_news_resort.asp",
     "공식 주야간 운영 일정"
   ],
   [
@@ -235,8 +234,8 @@ const resortUpdates = [
   ],
   [
     "스키장·스노위랜드 개장 공지 게시 · 11/28 운영 확인",
-    "26/27 스키학교 공지 · 리프트권·장비 대여 결합권 예약 상품 안내",
-    "12/22 주간 09:00~17:30·야간 19:00~23:00, 심야 미운영 · 12/23~27·29~31 심야 23:00~익일 03:00 예정(12/28 심야 미운영)",
+    "학생 리프트 우대 · 12/21~1/31",
+    "12/23 주간 09:00~17:30·야간 19:00~23:00·심야 23:00~익일 03:00. 12/24~27·29~31 심야 같은 시간 예정, 12/28 심야 미운영 예정.",
     "https://www.sonohotelsresorts.com/skiboard/status",
     "공식 슬로프 운영 현황"
   ],
@@ -262,18 +261,18 @@ const resortUpdates = [
     "공식 웹캠·날씨"
   ],
   [
-    "통합 시즌권 자료의 잠정 일정입니다.",
-    "26/27 얼리버드 리프트권 공식 공지(11/5)",
-    "코스별 이용 안내 및 당일 공지 확인",
-    "https://jisanresort.co.kr/w/ski/slopes/info.asp",
-    "공식 슬로프 운영 안내"
+    "12/24 공식 개장 예정",
+    "개장 이벤트 · 12/24~추후 공지",
+    "12/24 개장 예정. 주간 09:00~17:00, 정설 17:00~18:30, 야간 18:30~23:00, 심야 미운영. 슬로프 1번·2번·뉴오렌지, 리프트 레몬·오렌지·뉴오렌지 예정. 뉴오렌지 슬로프·리프트는 기상에 따라 변경.",
+    "https://www.jisanresort.co.kr/w/ski/slopes/info.asp",
+    "공식 개장·슬로프 안내"
   ],
   [
-    "12월 중 개장 안내 · 정확한 날짜 미확인",
-    "얼리버드 11/4~12/6 · 시즌권 3차 11/30까지 · 주중 심야 NIGHT OWL 선착순 12/3까지",
-    "첫 개방 코스 미확인",
-    "https://m.konjiamresort.co.kr/ski/skiLveCam.dev",
-    "공식 라이브캠"
+    "12/26 공식 개장 예정",
+    "개장 기념 이벤트 · 12/26 당일",
+    "12/26 개장 예정. 운영 09:00~24:00, 정설 18:00~19:00. 익시오(구 휘슬)·씽큐2(구 제타2)는 기상 여건에 따라 개방. 12/31 23:10~1/1 00:10 연말 행사로 리프트 중단 예정.",
+    "https://www.konjiamresort.co.kr/contact/noticeDetail.dev?idx=1726",
+    "공식 개장 공지"
   ],
   [
     "개장일 미확인 · 기존 스키어스·프라임 회원권 효력 소멸 안내",
@@ -325,9 +324,9 @@ const liftPrices = [
   [
     "26/27 공식 온라인 예약",
     "기명회원 주중 소인 리프트 5시간권 34,000원 · 장비 결합권 49,000원",
-    "공식 기명회원 판매표: 주중 5시간 리프트권 대인 37,000원·소인 34,000원, 5시간 리프트+6시간 장비 대여 대인 54,000원·소인 49,000원(헬멧 포함). 이용 전날 17:00까지 예약·결제. 제휴카드 등 별도 할인은 현장 매표소 구매 시 적용.",
+    "공식 기명회원 판매표: 주중 5시간 리프트권 대인 37,000원·소인 34,000원, 5시간 리프트+6시간 장비 대여 대인 54,000원·소인 49,000원(헬멧 포함). 이용 전날 17:00까지 예약·결제. 제휴카드 등 별도 할인은 현장 매표소 구매 시 적용. 학생 우대(12/21~1/31): 중·고등학생 및 대학(원)생은 현장 증빙 제시. 4시간+1시간 리프트 주중 42,000원, 주말·공휴일 52,000원. 장비 6시간 별도 할인.",
     "https://www.sonohotelsresorts.com/reserve/newAndHot/dtl?salesNo=294441",
-    "https://www.sonohotelsresorts.com/reserve/newAndHot/dtl?salesNo=294441"
+    "https://www.sonohotelsresorts.com/main/event/detail/79664"
   ],
   [
     "25/26 참고",
@@ -348,18 +347,18 @@ const liftPrices = [
     "https://oakvalley.co.kr/"
   ],
   [
-    "25/26 공식표 참고",
-    "주말 6시간 97,000원",
-    "공식 링크에 표시된 25/26 시즌 요금이며 대·소인 통합. 방문 전 새 시즌 요금과 할인 적용 여부 확인.",
-    "https://jisanresort.co.kr/m/ski/use/rental.asp",
-    "https://jisanresort.co.kr/m/ski/use/rental.asp"
+    "26/27 개장 이벤트",
+    "리프트·장비 대여 50% 할인",
+    "12/24부터 추후 공지 시까지 현장 구매에 적용.",
+    "https://www.jisanresort.co.kr/w/ski/slopes/info.asp",
+    "https://www.jisanresort.co.kr/w/ski/slopes/info.asp"
   ],
   [
-    "26/27 정상가",
-    "주말 6시간 105,000원",
-    "얼리버드 공지의 정상가 기준. 당시 특가 68,000원은 현재 판매 여부 별도 확인.",
-    "https://m.konjiamresort.co.kr/contact/noticeView.dev?idx=1712",
-    "https://m.konjiamresort.co.kr/contact/noticeView.dev?idx=1712"
+    "26/27 개장 당일 우대",
+    "리프트·장비 대여 50% 할인",
+    "12/26 당일 현장 또는 온라인 결제 시 개장 할인 선택. 12/31 연말 행사 중단 시간대 해당권은 1시간 자동 연장, 22시 이후 온라인 예매 제한.",
+    "https://reservation.konjiamresort.co.kr/view/skiReserv01.do",
+    "https://www.konjiamresort.co.kr/contact/noticeDetail.dev?idx=1726"
   ],
   [
     "25/26 참고",
